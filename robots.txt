@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://quest-student-app.vercel.app/sitemap.xml
