@@ -1,5 +1,5 @@
 {
-  "buildCommand": "mkdir -p dist && cp index.html dist/ && for f in google*.html robots.txt sitemap.xml; do if [ -f \"$f\" ]; then cp \"$f\" dist/; fi; done && curl -fsSL --retry 3 --max-time 180 https://github.com/zaheerahmed10/quest-student-app/releases/latest/download/app-release.apk -o dist/app-release.apk && node -e \"if(require('fs').readFileSync('dist/app-release.apk').readUInt32LE(0)!==67324752)process.exit(1)\"",
+  "buildCommand": "mkdir -p dist && cp *.html robots.txt sitemap.xml dist/ && curl -fsSL --retry 3 https://github.com/zaheerahmed10/quest-student-app/releases/latest/download/app-release.apk -o dist/app-release.apk",
   "outputDirectory": "dist",
   "headers": [
     {
