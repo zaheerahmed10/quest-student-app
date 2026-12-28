@@ -1,0 +1,23 @@
+{
+  "buildCommand": "mkdir -p dist && cp index.html dist/ && for f in google*.html robots.txt sitemap.xml; do if [ -f \"$f\" ]; then cp \"$f\" dist/; fi; done && curl -fsSL --retry 3 --max-time 180 https://github.com/zaheerahmed10/quest-student-app/releases/latest/download/app-release.apk -o dist/app-release.apk && node -e \"if(require('fs').readFileSync('dist/app-release.apk').readUInt32LE(0)!==67324752)process.exit(1)\"",
+  "outputDirectory": "dist",
+  "headers": [
+    {
+      "source": "/app-release.apk",
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/vnd.android.package-archive"
+        },
+        {
+          "key": "Content-Disposition",
+          "value": "attachment; filename=app-release.apk"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    }
+  ]
+}
